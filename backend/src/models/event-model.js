@@ -11,6 +11,8 @@ const eventSchema = new mongoose.Schema({
   time: { type: String, default: "" },
   location: { type: String, trim: true, default: "" },
   description: { type: String, trim: true, maxlength: 500, default: "" },
+  // Etkinliği oluşturan kullanıcı. Body'den değil token'dan gelir (createEvent).
+  owner: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
 }, {
   timestamps: true,
   toJSON: { getters: true }, // res.json'da date "15-10-2026" görünsün

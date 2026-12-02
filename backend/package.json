@@ -1,21 +1,24 @@
 {
   "name": "kampus-etkinlik-backend",
   "version": "1.0.0",
-  "description": "Kampüs Etkinlikleri REST API (Sprint 9 · tam CRUD, MongoDB)",
+  "description": "Kampüs Etkinlikleri REST API (Sprint 10 · kayıt, giriş, JWT, sahiplik)",
   "main": "src/server.js",
   "type": "module",
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "seed": "node src/seed.js",
-    "test": "npx -y newman run https://webdersi.vercel.app/test.json"
+    "test": "npx -y newman run requests/kampus-api.json",
+    "test:sprint9": "npx -y newman run https://webdersi.vercel.app/test.json"
   },
   "author": "Cemal Tarlan",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.12.2"
   }
 }

@@ -3,6 +3,7 @@
 import express from "express";
 import cors from "cors";
 import eventRoutes from "./routes/event-routes.js";
+import authRoutes from "./routes/auth-routes.js";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get("/health", (req, res) => {
   });
 });
 
+app.use("/auth", authRoutes); // /register → /auth/register
 app.use("/events", eventRoutes);
 
 // Eşleşen route yoksa: her hata aynı biçimde.

@@ -5,15 +5,18 @@ import {
   createEvent, deleteEvent, getEventById, getEvents,
   getUpcomingEvents, updateEvent,
 } from "../controllers/event-controller.js";
+import { auth } from "../middleware/auth.js";
 
 const router = Router();
 
+// Okuma serbest: GET'ler token istemez.
 router.get("/", getEvents);
 // Sabit adres /:id'den ÖNCE: yoksa "upcoming" bir id sanılır → 404.
 router.get("/upcoming", getUpcomingEvents);
 router.get("/:id", getEventById);
-router.post("/", createEvent);
-router.patch("/:id", updateEvent);
-router.delete("/:id", deleteEvent);
+// Yazma korumalı: önce auth (token yoksa 401), sonra controller.
+router.post("/", auth, createEvent);
+router.patch("/:id", auth, updateEvent);
+router.delete("/:id", auth, deleteEvent);
 
 export default router;
