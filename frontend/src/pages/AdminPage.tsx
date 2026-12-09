@@ -1,13 +1,34 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ErrorMessage, Loading } from "../components/common/StatusMessage";
+import { getErrorMessage } from "../api/client";
+import { useAuth } from "../context/AuthContext";
 import { useEvents } from "../context/EventsContext";
-import { formatDate } from "../utils/format-date";
+import type { CampusEvent } from "../types/campus-event";
+import { formatDate, toDateTime } from "../utils/format-date";
 
-// Giriş kontrolü yok: /admin doğrudan açılır (gerçek giriş Sprint 10'da).
+// Yalnızca giriş yapan kullanıcı açabilir (App.tsx'te ProtectedRoute).
 function AdminPage() {
-  const { events, deleteEvent } = useEvents();
+  const { events, loading, error, deleteEvent } = useEvents();
+  const { user } = useAuth();
+  const [actionError, setActionError] = useState("");
+  const [deletingId, setDeletingId] = useState("");
 
-  function handleDelete(id: string, title: string) {
-    if (window.confirm(`"${title}" silinsin mi?`)) deleteEvent(id);
+  // Düğmeler sahibine: etkinliğin owner'ı, giriş yapan kullanıcının _id'sine eşit mi?
+  const isMine = (event: CampusEvent) => user !== null && event.owner === user._id;
+
+  async function handleDelete(event: CampusEvent) {
+    if (!window.confirm(`"${event.title}" silinsin mi?`)) return;
+    setActionError("");
+    setDeletingId(event._id);
+    try {
+      // Önce API, sonra state (context içinde): istek başarısızsa satır yerinde kalır.
+      await deleteEvent(event._id);
+    } catch (err) {
+      setActionError(getErrorMessage(err)); // 403 → "Bu etkinlik size ait değil."
+    } finally {
+      setDeletingId("");
+    }
   }
 
   return (
@@ -19,7 +40,13 @@ function AdminPage() {
         </Link>
       </p>
 
-      {events.length === 0 ? (
+      {actionError && <ErrorMessage message={actionError} />}
+
+      {loading ? (
+        <Loading />
+      ) : error ? (
+        <ErrorMessage message={error} />
+      ) : events.length === 0 ? (
         <p className="sonuc">Henüz etkinlik yok.</p>
       ) : (
         <table className="tablo">
@@ -33,21 +60,30 @@ function AdminPage() {
           </thead>
           <tbody>
             {events.map((event) => (
-              <tr key={event.id}>
+              <tr key={event._id}>
                 <td data-baslik="Etkinlik">
-                  <Link to={`/events/${event.id}`}>{event.title}</Link>
+                  <Link to={`/events/${event._id}`}>{event.title}</Link>
                 </td>
                 <td data-baslik="Tarih">
-                  <time dateTime={`${event.date}T${event.time}`}>{formatDate(event)}</time>
+                  <time dateTime={toDateTime(event)}>{formatDate(event)}</time>
                 </td>
                 <td data-baslik="Kategori">{event.category}</td>
                 <td className="islemler">
-                  <Link className="dugme" to={`/admin/${event.id}/edit`}>
-                    Düzenle
-                  </Link>
-                  <button type="button" className="buton-sil" onClick={() => handleDelete(event.id, event.title)}>
-                    Sil
-                  </button>
+                  {isMine(event) && (
+                    <>
+                      <Link className="dugme" to={`/admin/${event._id}/edit`}>
+                        Düzenle
+                      </Link>
+                      <button
+                        type="button"
+                        className="buton-sil"
+                        disabled={deletingId === event._id}
+                        onClick={() => handleDelete(event)}
+                      >
+                        {deletingId === event._id ? "Siliniyor..." : "Sil"}
+                      </button>
+                    </>
+                  )}
                 </td>
               </tr>
             ))}

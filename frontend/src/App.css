@@ -449,3 +449,25 @@ hr { border: 0; border-top: 1px solid var(--renk-kenar); margin: var(--bosluk-l)
   align-items: center;
   min-height: var(--dokunma);
 }
+
+/* =====================================================================
+   10) SPRINT 11 — oturum menüsü, kilitli düğme
+   ===================================================================== */
+/* Giriş yapan kullanıcının adı ve Çıkış düğmesi menünün sağında */
+.menu-kullanici {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-s);
+  margin-left: auto;
+}
+.kullanici-adi { font-weight: bold; }
+.menu-kullanici .cikis {
+  flex: 0 0 auto;
+  background: transparent;
+  color: var(--renk-kart);
+  border: 1px solid var(--renk-kart);
+}
+.menu-kullanici .cikis:hover { background: var(--renk-zemin); color: var(--renk-koyu); }
+
+/* İstek sürerken kilitli düğme: tıklanamaz olduğu görünsün */
+button:disabled { opacity: 0.6; cursor: not-allowed; }

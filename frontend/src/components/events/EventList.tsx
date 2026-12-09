@@ -19,9 +19,9 @@ function EventList({ events, emptyText = "Etkinlik bulunamadı.", columns = 2 }:
 
   return (
     <section className={columns === 3 ? "kartlar uclu" : "kartlar"}>
-      {/* key: index değil id; filtre değişince sıra değişir. */}
+      {/* key: index değil _id; filtre değişince sıra değişir. */}
       {events.map((event) => (
-        <EventCard key={event.id} event={event} />
+        <EventCard key={event._id} event={event} />
       ))}
     </section>
   );

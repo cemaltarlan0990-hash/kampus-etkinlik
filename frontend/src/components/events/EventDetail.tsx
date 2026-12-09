@@ -1,30 +1,24 @@
 import { Link } from "react-router-dom";
 import type { CampusEvent } from "../../types/campus-event";
-import { formatDate } from "../../utils/format-date";
+import { formatDate, toDateTime } from "../../utils/format-date";
 
-// Etkinliği bulmak EventDetailPage'in işi; bileşen hazır etkinliği alır, id'yi değil.
-// useParams yok, useEvents yok: sadece çizer.
+// Etkinliği getirmek EventDetailPage'in işi; bileşen hazır etkinliği alır, id'yi değil.
+// canEdit: giriş yapan kullanıcı etkinliğin sahibi mi? (karar sayfada verilir)
 interface EventDetailProps {
   event: CampusEvent;
+  canEdit: boolean;
 }
 
-function EventDetail({ event }: EventDetailProps) {
+function EventDetail({ event, canEdit }: EventDetailProps) {
   return (
     <article className="detay">
-      <div className={event.image ? "detay-govde" : "detay-govde tek"}>
-        {event.image && (
-          <figure className="afis">
-            <img src={event.image} alt={`${event.title} afişi`} />
-            <figcaption>{event.title} afişi</figcaption>
-          </figure>
-        )}
-
+      <div className="detay-govde tek">
         <section className="kunye">
           <h2>Etkinlik Künyesi</h2>
           <dl>
             <dt>Tarih</dt>
             <dd>
-              <time dateTime={`${event.date}T${event.time}`}>{formatDate(event)}</time>
+              <time dateTime={toDateTime(event)}>{formatDate(event)}</time>
             </dd>
             <dt>Yer</dt>
             <dd>{event.location}</dd>
@@ -43,9 +37,11 @@ function EventDetail({ event }: EventDetailProps) {
         <Link className="dugme" to="/events">
           &larr; Listeye dön
         </Link>
-        <Link className="dugme" to={`/admin/${event.id}/edit`}>
-          Bu etkinliği güncelle
-        </Link>
+        {canEdit && (
+          <Link className="dugme" to={`/admin/${event._id}/edit`}>
+            Bu etkinliği güncelle
+          </Link>
+        )}
       </p>
     </article>
   );

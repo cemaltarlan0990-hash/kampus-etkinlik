@@ -1,31 +1,46 @@
-// Tarif (tip): bir etkinlik neye benzer?
-// Kategori yalnız bu beş değerden biri olabilir (union type);
-// başka bir şey yazılırsa TypeScript hata verir.
-export type Category = "Seminer" | "Atölye" | "Söyleşi" | "Yarışma" | "Futbol";
+// Kategori listesi backend'deki enum ile birebir aynı olmalı;
+// başka bir değer gönderilirse backend 400 döner.
+export const categories = ["Seminer", "Atölye", "Söyleşi", "Yarışma"] as const;
 
+// Union type diziden türetilir: "Seminer" | "Atölye" | "Söyleşi" | "Yarışma"
+export type Category = (typeof categories)[number];
+
+// API'den gelen etkinlik. Vizedeki tipten üç farkı var:
+// id yerine _id (MongoDB), yeni owner alanı, tarih GG-AA-YYYY.
 export interface CampusEvent {
-  id: string;
+  _id: string;
   title: string;
   category: Category;
   capacity: number;
-  date: string; // YYYY-AA-GG
+  date: string; // GG-AA-YYYY ("15-10-2026")
   time: string; // SS:DD
   location: string;
   description: string;
-  image?: string; // afiş isteğe bağlı; yoksa detayda görünmez
+  owner: string; // etkinliği oluşturan kullanıcının _id'si
 }
 
-// Formun tuttuğu veri: id yok (kaydederken verilir), input hep metin verdiği için
-// kontenjan string, kategori seçilmemiş olabilir.
+// Formun tuttuğu veri: _id ve owner yok (backend verir), input hep metin verdiği
+// için kontenjan string, tarih kutunun biçiminde (YYYY-AA-GG), kategori seçilmemiş olabilir.
 export interface EventFormData {
   title: string;
   category: Category | "";
   capacity: string;
-  date: string;
+  date: string; // YYYY-AA-GG
   time: string;
   location: string;
   description: string;
-  image?: string;
+}
+
+// API'ye gönderilen gövde: kontenjan sayı, tarih GG-AA-YYYY. owner YOK;
+// sahibi backend token'dan kendisi belirler.
+export interface EventPayload {
+  title: string;
+  category: Category;
+  capacity: number;
+  date: string; // GG-AA-YYYY
+  time: string;
+  location: string;
+  description: string;
 }
 
 // Her alana en fazla bir hata mesajı.

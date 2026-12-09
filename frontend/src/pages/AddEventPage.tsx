@@ -25,8 +25,10 @@ function AddEventPage() {
       <EventForm
         initialData={emptyForm}
         submitText="Kaydet"
-        onSubmit={(data) => {
-          addEvent(data);
+        onSubmit={async (data) => {
+          // addEvent async: API'ye gider, yanıtı listeye ekler. Hata olursa
+          // fırlar, form yakalar ve gösterir; kullanıcı sayfada kalır.
+          await addEvent(data);
           navigate("/admin");
         }}
       />
