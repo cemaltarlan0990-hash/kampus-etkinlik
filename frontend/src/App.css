@@ -405,7 +405,6 @@ hr { border: 0; border-top: 1px solid var(--renk-kenar); margin: var(--bosluk-l)
 .tablo th { background: var(--renk-ana); color: #fff; }
 
 .islemler { display: flex; flex-wrap: wrap; gap: var(--bosluk-s); }
-.tablo td.islemler { border-width: 0 0 1px; }
 .islemler .dugme,
 .islemler button { flex: 0 1 auto; }
 
@@ -430,7 +429,6 @@ hr { border: 0; border-top: 1px solid var(--renk-kenar); margin: var(--bosluk-l)
     border-radius: var(--kose);
   }
   .tablo td { display: block; border: 0; padding: var(--bosluk-s) 0; }
-  .tablo td.islemler { display: flex; border: 0; }
   .tablo td[data-baslik]::before {
     content: attr(data-baslik) ": ";
     font-weight: 700;

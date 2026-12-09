@@ -68,9 +68,10 @@ function AdminPage() {
                   <time dateTime={toDateTime(event)}>{formatDate(event)}</time>
                 </td>
                 <td data-baslik="Kategori">{event.category}</td>
-                <td className="islemler">
+                <td>
+                  {/* td'ye flex verilirse tablo hücresi bozulur; düğmeler içteki div'de dizilir */}
                   {isMine(event) && (
-                    <>
+                    <div className="islemler">
                       <Link className="dugme" to={`/admin/${event._id}/edit`}>
                         Düzenle
                       </Link>
@@ -82,7 +83,7 @@ function AdminPage() {
                       >
                         {deletingId === event._id ? "Siliniyor..." : "Sil"}
                       </button>
-                    </>
+                    </div>
                   )}
                 </td>
               </tr>
