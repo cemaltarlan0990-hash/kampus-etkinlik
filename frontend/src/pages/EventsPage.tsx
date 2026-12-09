@@ -44,8 +44,7 @@ function EventsPage() {
     };
   }, [searchText, category]);
 
-  const filtering = searchText.trim() !== "" || category !== "";
-
+  // Sözleşme: liste boşsa (arama sonucu dahil) metin harfi harfine "Henüz etkinlik yok."
   return (
     <>
       <h2 className="bolum-baslik">Tüm Etkinlikler</h2>
@@ -71,7 +70,7 @@ function EventsPage() {
           )}
           <EventList
             events={events}
-            emptyText={filtering ? "Aramanıza uygun etkinlik bulunamadı." : "Henüz etkinlik yok."}
+            emptyText="Henüz etkinlik yok."
             columns={3}
           />
         </>
